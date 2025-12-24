@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>All Chefs</title>
+</head>
+<body>
+
+<h1>All Chefs</h1>
+
+
+<a href="/chefs/chef-form">Add New Chef</a><br/><br/>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Last Name</th>
+        <th>Bio</th>
+        <th>Gender</th>
+    </tr>
+
+    <tr th:each="chef : ${chefs}">
+        <td th:text="${chef.id}"></td>
+        <td th:text="${chef.firstName}"></td>
+        <td th:text="${chef.lastName}"></td>
+        <td th:text="${chef.bio}"></td>
+        <td th:text="${chef.gender}"></td>
+
+        <td>
+            <a th:href="@{'/chefs/chef-form/' + ${chef.id}}">Edit</a> |
+            <a th:href="@{'/chefs/delete/' + ${chef.id}}"
+               onclick="return confirm('Are you sure?')">Delete</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

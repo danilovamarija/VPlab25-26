@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Chef Form</title>
+</head>
+<body>
+
+<h1 th:text="${chef != null and chef.id != ''} ? 'Edit Chef' : 'Add New Chef'"></h1>
+
+<form th:action="@{${chef != null and chef.id != ''} ? '/chefs/edit/' + ${chef.id} : '/chefs/add'}" method="post">
+    <label>Chef ID:</label>
+    <input type="text" name="id" th:value="${chef?.id}" required/><br/>
+
+    <label>First Name:</label>
+    <input type="text" name="firstName" th:value="${chef?.firstName}" required/><br/>
+
+    <label>Last Name:</label>
+    <input type="text" name="lastName" th:value="${chef?.lastName}" required/><br/>
+
+    <label>Bio:</label>
+    <input type="text" name="bio" th:value="${chef?.bio}" required/><br/>
+
+    <div class="form-group">
+        <label>Gender</label>
+        <select name="gender" class="form-control">
+            <option th:each="gender : ${genders}"
+                    th:text="${gender}"
+                    th:value="${gender}"
+                    th:selected="${chef?.gender == gender}"
+            >
+            </option>
+        </select>
+    </div>
+
+
+    <button type="submit">Save</button>
+</form>
+
+<a href="/chefs">Back to list</a>
+
+</body>
+</html>
